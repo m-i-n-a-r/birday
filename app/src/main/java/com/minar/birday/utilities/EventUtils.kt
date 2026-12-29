@@ -339,8 +339,11 @@ fun getDecade(originalDate: LocalDate) =
     ((originalDate.year.toDouble() / 10).toInt() * 10).toString()
 
 // Get the age range, in decades, should be used only for birthdays
-fun getAgeRange(originalDate: LocalDate) =
-    (((LocalDate.now().year - originalDate.year).toDouble() / 10).toInt() * 10).toString()
+fun getAgeRange(originalDate: LocalDate, on: LocalDate = LocalDate.now()): String {
+    val age = if (isUserBirthday(originalDate, on)) on.year - originalDate.year
+    else Period.between(originalDate, on).years
+    return (age / 10 * 10).toString()
+}
 
 // Get the days remaining before an event from today
 fun getRemainingDays(nextDate: LocalDate) =
