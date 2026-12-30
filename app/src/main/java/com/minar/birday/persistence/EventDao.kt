@@ -17,6 +17,9 @@ private const val GREGORIAN_NEXT_DATE =
 private const val NEXT_DATE =
     "(CASE WHEN nextDateOverride >= date('now', 'localtime') THEN nextDateOverride ELSE $GREGORIAN_NEXT_DATE END)"
 
+internal fun escapeLike(text: String): String =
+    text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
 @Dao
 interface EventDao {
     // Replace on conflict. This means that contacts will have priority over Birday data
@@ -57,8 +60,11 @@ interface EventDao {
     @Query("SELECT *, $NEXT_DATE AS nextDate FROM Event ORDER BY nextDate, originalDate")
     fun getOrderedEventsStatic(): List<EventResult>
 
-    @Query("SELECT *, $NEXT_DATE AS nextDate FROM Event WHERE name || ' ' || surname LIKE '%' || :searchString || '%' ORDER BY nextDate, originalDate")
-    fun getOrderedEventsByName(searchString: String): LiveData<List<EventResult>>
+    fun getOrderedEventsByName(searchString: String): LiveData<List<EventResult>> =
+        getOrderedEventsByNamePattern("%${escapeLike(searchString)}%")
+
+    @Query("SELECT *, $NEXT_DATE AS nextDate FROM Event WHERE name || ' ' || surname LIKE :pattern ESCAPE '\\' ORDER BY nextDate, originalDate")
+    fun getOrderedEventsByNamePattern(pattern: String): LiveData<List<EventResult>>
 
     @Query("SELECT *, $NEXT_DATE AS nextDate FROM Event WHERE type = :selectedType ORDER BY nextDate, originalDate")
     fun getOrderedEventsByType(selectedType: String): LiveData<List<EventResult>>
