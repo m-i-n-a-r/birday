@@ -88,6 +88,16 @@ fun normalizeEvent(event: Event): Event {
     )
 }
 
+// Leave out the imported events which are archived here: saved again, they would come back on their
+// own. Compared as the database does, except for the surname, which could be null or empty
+fun removeArchived(imported: List<Event>, archived: List<EventResult>): List<Event> =
+    imported.filterNot { event ->
+        archived.any {
+            it.name == event.name && it.surname.orEmpty() == event.surname.orEmpty() &&
+                    it.originalDate == event.originalDate
+        }
+    }
+
 // Check if an event is a birthday
 fun isBirthday(event: EventResult): Boolean =
     event.type == EventCode.BIRTHDAY.name

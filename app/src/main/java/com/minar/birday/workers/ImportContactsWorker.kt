@@ -8,6 +8,7 @@ import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.minar.birday.persistence.ContactsRepository
 import com.minar.birday.persistence.EventDatabase
+import com.minar.birday.utilities.removeArchived
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.concurrent.TimeUnit
@@ -53,8 +54,9 @@ class ImportContactsWorker(appContext: Context, params: WorkerParameters) :
                     val db = EventDatabase.getBirdayDatabase(applicationContext)
                     val dao = db.eventDao()
                     val replaceOnConflict = prefs.getBoolean("replace_on_conflict", true)
-                    if (replaceOnConflict) dao.insertAllEventReplace(events) else dao.insertAllEventIgnore(
-                        events
+                    val newEvents = removeArchived(events, dao.getArchivedEventsStatic())
+                    if (replaceOnConflict) dao.insertAllEventReplace(newEvents) else dao.insertAllEventIgnore(
+                        newEvents
                     )
                 }
                 prefs.edit { putLong("last_launch", now) }
