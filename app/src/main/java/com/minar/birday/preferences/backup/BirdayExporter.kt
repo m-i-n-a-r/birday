@@ -29,7 +29,7 @@ class BirdayExporter(context: Context, attrs: AttributeSet?) : Preference(contex
     override fun onClick(v: View) {
         val act = context as MainActivity
         act.vibrate()
-        if (act.mainViewModel.allEventsUnfiltered.value.isNullOrEmpty()) {
+        if (act.mainViewModel.eventsCount.value == 0) {
             act.showSnackbar(context.getString(R.string.no_events))
             return
         }

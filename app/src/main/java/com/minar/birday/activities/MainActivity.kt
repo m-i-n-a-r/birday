@@ -379,6 +379,9 @@ class MainActivity : AppCompatActivity() {
             mainViewModel.getStats(it, this)
         }
 
+        // Only kept loaded, for the exporters
+        mainViewModel.eventsCount.observe(this) {}
+
         onBackPressedDispatcher.addCallback(this, backHomeCallback)
         openEventFromIntent(intent)
         importIcsFromIntent(intent)

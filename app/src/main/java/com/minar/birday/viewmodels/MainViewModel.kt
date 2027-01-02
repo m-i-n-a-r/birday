@@ -20,7 +20,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val sharedPrefs = PreferenceManager.getDefaultSharedPreferences(application)
     val allEvents: LiveData<List<EventResult>>
     val allEventsUnfiltered: LiveData<List<EventResult>>
-    private val eventsCount: LiveData<Int> // Unused since it's null sometimes
+    // The archived events too. The activity observes it, or it would be null
+    val eventsCount: LiveData<Int>
     val searchString = MutableLiveData<String>()
     val selectedType = MutableLiveData<String>()
     private val searchValues = MediatorLiveData<Pair<String?, String?>>()
