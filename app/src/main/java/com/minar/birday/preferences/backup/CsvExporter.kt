@@ -44,7 +44,7 @@ class CsvExporter(context: Context, attrs: AttributeSet?) : Preference(context, 
         ): String {
             val eventDao = EventDatabase.getBirdayDatabase(context).eventDao()
             val sb = StringBuilder()
-            val events = eventDao.getOrderedEventsStatic()
+            val events = eventDao.getAllOrderedEventsStatic()
             // Prepare the first row, for the column names, and the csv itself
             sb.append("type, name, surname, yearMatter, date, notes\n")
             for (event in events) {

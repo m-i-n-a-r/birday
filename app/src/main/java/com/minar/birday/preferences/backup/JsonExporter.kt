@@ -48,7 +48,7 @@ class JsonExporter(context: Context, attrs: AttributeSet?) : Preference(context,
         ): String {
             // Take the list of events
             val eventDao = EventDatabase.getBirdayDatabase(context).eventDao()
-            val eventResults = eventDao.getOrderedEventsStatic()
+            val eventResults = eventDao.getAllOrderedEventsStatic()
 
             // Transform the list in a list of simple events
             val events = mutableListOf<Event>()

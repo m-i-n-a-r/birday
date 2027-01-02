@@ -414,7 +414,7 @@ class MainActivity : AppCompatActivity() {
             val existing = events.singleOrNull()?.let { received ->
                 withContext(Dispatchers.IO) {
                     EventDatabase.getBirdayDatabase(this@MainActivity).eventDao()
-                        .getOrderedEventsStatic().firstOrNull {
+                        .getAllOrderedEventsStatic().firstOrNull {
                             it.name == received.name && it.surname.orEmpty() == received.surname.orEmpty() &&
                                 it.originalDate == received.originalDate
                         }
@@ -444,7 +444,7 @@ class MainActivity : AppCompatActivity() {
         lifecycleScope.launch {
             val event = withContext(Dispatchers.IO) {
                 EventDatabase.getBirdayDatabase(this@MainActivity).eventDao()
-                    .getOrderedEventsStatic().firstOrNull { it.id == id }
+                    .getAllOrderedEventsStatic().firstOrNull { it.id == id }
             } ?: return@launch
             showEventDetails(event)
         }
