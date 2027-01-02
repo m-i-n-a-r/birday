@@ -124,6 +124,13 @@
             android:widgetLayout="@layout/preference_switch_widget"
             app:iconSpaceReserved="false" />
 
+        <Preference
+            android:key="archived_events"
+            android:persistent="false"
+            android:summary="@string/archived_events_description"
+            android:title="@string/archived_events_title"
+            app:iconSpaceReserved="false" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

@@ -876,7 +876,8 @@ class MainActivity : AppCompatActivity() {
             (navController.currentDestination?.label == "fragment_details" ||
                     navController.currentDestination?.label == "fragment_overview" ||
                     navController.currentDestination?.label == "fragment_about" ||
-                    navController.currentDestination?.label == "fragment_experimental_settings")
+                    navController.currentDestination?.label == "fragment_experimental_settings" ||
+                    navController.currentDestination?.label == "fragment_archived_events")
         ) navController.popBackStack()
     }
 
@@ -963,6 +964,9 @@ class MainActivity : AppCompatActivity() {
     // The action button means a different thing on every tab, and while a search is running
     private fun currentNavActionMode(): NavActionMode = when {
         navController.currentDestination?.id == R.id.aboutFragment -> NavActionMode.BACK
+        // The archived events and the details opened from there have no way to the about page
+        selectedTabIndex == 2 && (navController.currentDestination?.id == R.id.archivedEventsFragment ||
+                navController.currentDestination?.id == R.id.detailsFragment) -> NavActionMode.BACK
         selectedTabIndex == 2 -> NavActionMode.ABOUT
         deleteActionActive -> NavActionMode.DELETE_SEARCH
         else -> NavActionMode.NEW_EVENT

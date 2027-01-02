@@ -56,6 +56,13 @@
             app:exitAnim="@animator/nav_exit_secondary_anim"
             app:popEnterAnim="@animator/nav_pop_enter_secondary_anim"
             app:popExitAnim="@animator/nav_pop_exit_secondary_anim" />
+        <action
+            android:id="@+id/action_navigationSettings_to_archivedEventsFragment"
+            app:destination="@id/archivedEventsFragment"
+            app:enterAnim="@animator/nav_enter_secondary_anim"
+            app:exitAnim="@animator/nav_exit_secondary_anim"
+            app:popEnterAnim="@animator/nav_pop_enter_secondary_anim"
+            app:popExitAnim="@animator/nav_pop_exit_secondary_anim" />
     </fragment>
     <fragment
         android:id="@+id/aboutFragment"
@@ -70,6 +77,19 @@
         <action
             android:id="@+id/action_experimentalSettingsFragment_to_aboutFragment"
             app:destination="@id/aboutFragment"
+            app:enterAnim="@animator/nav_enter_secondary_anim"
+            app:exitAnim="@animator/nav_exit_secondary_anim"
+            app:popEnterAnim="@animator/nav_pop_enter_secondary_anim"
+            app:popExitAnim="@animator/nav_pop_exit_secondary_anim" />
+    </fragment>
+    <fragment
+        android:id="@+id/archivedEventsFragment"
+        android:name="com.minar.birday.fragments.ArchivedEventsFragment"
+        android:label="fragment_archived_events"
+        tools:layout="@layout/fragment_archived_events">
+        <action
+            android:id="@+id/action_archivedEventsFragment_to_detailsFragment"
+            app:destination="@id/detailsFragment"
             app:enterAnim="@animator/nav_enter_secondary_anim"
             app:exitAnim="@animator/nav_exit_secondary_anim"
             app:popEnterAnim="@animator/nav_pop_enter_secondary_anim"
