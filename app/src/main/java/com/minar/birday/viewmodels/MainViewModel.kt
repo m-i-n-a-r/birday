@@ -86,6 +86,13 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun getFavorites(): LiveData<List<EventResult>> =
         eventDao.getOrderedFavoriteEvents()
 
+    fun getArchivedEvents(): LiveData<List<EventResult>> =
+        eventDao.getArchivedEvents()
+
+    fun setArchived(id: Int, archived: Boolean) = viewModelScope.launch(Dispatchers.IO) {
+        eventDao.setArchived(id, archived)
+    }
+
     fun insert(event: Event) = viewModelScope.launch(Dispatchers.IO) {
         val replaceOnConflict = sharedPrefs.getBoolean("replace_on_conflict", true)
         if (replaceOnConflict)

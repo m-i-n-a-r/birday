@@ -176,6 +176,10 @@
     <string name="update_event">Update event</string>
     <string name="share_event">Share event</string>
     <string name="deleted">Deleted!</string>
+    <string name="archive_event">Archive event</string>
+    <string name="unarchive_event">Unarchive event</string>
+    <string name="archived">Archived!</string>
+    <string name="unarchived">Unarchived!</string>
     <!-- Event details -->
     <string name="event_details">Details</string>
     <string name="birth_date">Birth date</string>

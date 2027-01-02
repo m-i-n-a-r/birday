@@ -163,6 +163,7 @@ class DetailsFragment : Fragment() {
         val imageBg = binding.detailsEventImageBackground
         val deleteButton = binding.detailsDeleteButton
         val editButton = binding.detailsEditButton
+        val archiveButton = binding.detailsArchiveButton
         val shareButton = binding.detailsShareButton
         val notesButton = binding.detailsNotesButton
         val contactButton = binding.detailsContactButton
@@ -312,6 +313,19 @@ class DetailsFragment : Fragment() {
         editButton.setOnClickListener {
             act.vibrate()
             editEvent(event)
+        }
+
+        // The same button brings an archived event back
+        if (event.archived) {
+            archiveButton.text = getString(R.string.unarchive_event)
+            (archiveButton as MaterialButton).icon =
+                AppCompatResources.getDrawable(act, R.drawable.ic_unarchive_24dp)
+        }
+
+        archiveButton.setOnClickListener {
+            act.vibrate()
+            archiveEvent(event)
+            findNavController().popBackStack()
         }
 
         shareButton.setOnClickListener {
@@ -651,6 +665,18 @@ class DetailsFragment : Fragment() {
             requireContext().getString(R.string.deleted),
             actionText = requireContext().getString(R.string.cancel),
             action = fun() = act.insertBack(eventResult),
+        )
+    }
+
+    // Archive an event, or bring it back if it's archived, and show a snackbar
+    private fun archiveEvent(eventResult: EventResult) {
+        mainViewModel.setArchived(eventResult.id, !eventResult.archived)
+        act.showSnackbar(
+            requireContext().getString(if (eventResult.archived) R.string.unarchived else R.string.archived),
+            actionText = requireContext().getString(R.string.cancel),
+            action = fun() {
+                mainViewModel.setArchived(eventResult.id, eventResult.archived)
+            },
         )
     }
 
