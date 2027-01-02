@@ -163,6 +163,7 @@ class DetailsFragment : Fragment() {
         val imageBg = binding.detailsEventImageBackground
         val deleteButton = binding.detailsDeleteButton
         val editButton = binding.detailsEditButton
+        val archiveButton = binding.detailsArchiveButton
         val shareButton = binding.detailsShareButton
         val notesButton = binding.detailsNotesButton
         val contactButton = binding.detailsContactButton
@@ -252,8 +253,8 @@ class DetailsFragment : Fragment() {
             shimmer.showShimmer(true)
         }
 
-        // Add insets
-        fullView.addNavbarClearance()
+        // Add insets. Not on the motion layout, which drops its padding when the page has to scroll
+        binding.root.addNavbarClearance()
 
         // Bind the data on the views and set the transition name, to play it in reverse
         title.text = titleText
@@ -314,6 +315,19 @@ class DetailsFragment : Fragment() {
             editEvent(event)
         }
 
+        // The same button brings an archived event back
+        if (event.archived) {
+            archiveButton.text = getString(R.string.unarchive_event)
+            (archiveButton as MaterialButton).icon =
+                AppCompatResources.getDrawable(act, R.drawable.ic_unarchive_24dp)
+        }
+
+        archiveButton.setOnClickListener {
+            act.vibrate()
+            archiveEvent(event)
+            findNavController().popBackStack()
+        }
+
         shareButton.setOnClickListener {
             act.vibrate()
             shareEvent(event)
@@ -349,7 +363,8 @@ class DetailsFragment : Fragment() {
                         favorite = event.favorite,
                         notes = note,
                         image = event.image,
-                        calendar = event.calendar
+                        calendar = event.calendar,
+                        archived = event.archived
                     )
                     mainViewModel.update(tuple)
                     // Update locally (no livedata here)
@@ -650,6 +665,18 @@ class DetailsFragment : Fragment() {
             requireContext().getString(R.string.deleted),
             actionText = requireContext().getString(R.string.cancel),
             action = fun() = act.insertBack(eventResult),
+        )
+    }
+
+    // Archive an event, or bring it back if it's archived, and show a snackbar
+    private fun archiveEvent(eventResult: EventResult) {
+        mainViewModel.setArchived(eventResult.id, !eventResult.archived)
+        act.showSnackbar(
+            requireContext().getString(if (eventResult.archived) R.string.unarchived else R.string.archived),
+            actionText = requireContext().getString(R.string.cancel),
+            action = fun() {
+                mainViewModel.setArchived(eventResult.id, eventResult.archived)
+            },
         )
     }
 

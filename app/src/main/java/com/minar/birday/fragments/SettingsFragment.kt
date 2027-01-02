@@ -50,6 +50,12 @@ class SettingsFragment : PreferenceFragmentCompat(), OnSharedPreferenceChangeLis
             true
         }
 
+        val archivedPreference: Preference? = findPreference("archived_events")
+        archivedPreference?.setOnPreferenceClickListener {
+            findNavController().navigate(R.id.action_navigationSettings_to_archivedEventsFragment)
+            true
+        }
+
         // The progressive blur needs a runtime shader, so below Android 13 the option is hidden
         // instead of sitting there doing nothing
         val blurPreference: SwitchPreferenceCompat? = findPreference("edge_blur")

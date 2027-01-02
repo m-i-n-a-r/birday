@@ -192,7 +192,8 @@ class InsertEventBottomSheet(
                 favorite = event.favorite,
                 notes = event.notes,
                 image = image,
-                calendar = calendarValue
+                calendar = calendarValue,
+                archived = event.archived
             ) else
                 Event(
                     id = 0,

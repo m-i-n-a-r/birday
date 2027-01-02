@@ -12,8 +12,10 @@ import com.minar.birday.R
 import com.minar.birday.activities.MainActivity
 import com.minar.birday.databinding.BottomSheetImportContactsBinding
 import com.minar.birday.persistence.ContactsRepository
+import com.minar.birday.persistence.EventDatabase
 import com.minar.birday.utilities.CASCADE_SHEET_DELAY
 import com.minar.birday.utilities.animateChildrenCascade
+import com.minar.birday.utilities.removeArchived
 import com.minar.birday.viewmodels.MainViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -48,10 +50,14 @@ class ImportContactsBottomSheet : BottomSheetDialogFragment() {
             // Actually import contacts
             viewLifecycleOwner.lifecycleScope.launch {
                 val events = withContext(Dispatchers.IO) {
-                    contactsRepository.getEventsFromContacts(
+                    val imported = contactsRepository.getEventsFromContacts(
                         requireContext().contentResolver,
                         ContactsRepository.useFullName(requireContext())
                     )
+                    // Nobody chose these events one by one, so the archived ones stay archived
+                    val archived = EventDatabase.getBirdayDatabase(requireContext()).eventDao()
+                        .getArchivedEventsStatic()
+                    removeArchived(imported, archived)
                 }
                 viewModel.insertAll(events)
                 dismiss()

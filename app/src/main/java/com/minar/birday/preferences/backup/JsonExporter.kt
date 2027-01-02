@@ -32,7 +32,7 @@ class JsonExporter(context: Context, attrs: AttributeSet?) : Preference(context,
     override fun onClick(v: View) {
         val act = context as? MainActivity ?: return
         act.vibrate()
-        if (act.mainViewModel.allEventsUnfiltered.value.isNullOrEmpty()) {
+        if (act.mainViewModel.eventsCount.value == 0) {
             act.showSnackbar(context.getString(R.string.no_events))
             return
         }
@@ -48,7 +48,7 @@ class JsonExporter(context: Context, attrs: AttributeSet?) : Preference(context,
         ): String {
             // Take the list of events
             val eventDao = EventDatabase.getBirdayDatabase(context).eventDao()
-            val eventResults = eventDao.getOrderedEventsStatic()
+            val eventResults = eventDao.getAllOrderedEventsStatic()
 
             // Transform the list in a list of simple events
             val events = mutableListOf<Event>()

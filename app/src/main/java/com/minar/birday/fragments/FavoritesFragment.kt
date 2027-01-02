@@ -328,7 +328,8 @@ class FavoritesFragment : Fragment() {
                     favorite = event.favorite,
                     notes = note,
                     image = event.image,
-                    calendar = event.calendar
+                    calendar = event.calendar,
+                    archived = event.archived
                 )
                 mainViewModel.update(tuple)
                 dialog.dismiss()

@@ -11,6 +11,8 @@ import com.facebook.shimmer.ShimmerFrameLayout
 import com.minar.birday.R
 import com.minar.birday.activities.MainActivity
 import com.minar.birday.persistence.ContactsRepository
+import com.minar.birday.persistence.EventDatabase
+import com.minar.birday.utilities.removeArchived
 import kotlin.concurrent.thread
 
 
@@ -79,7 +81,9 @@ class ContactsImporter(context: Context, attrs: AttributeSet?) : Preference(cont
                     )
                 }
             else {
-                act.mainViewModel.insertAll(events)
+                // Nobody chose these events one by one, so the archived ones stay archived
+                val archived = EventDatabase.getBirdayDatabase(act).eventDao().getArchivedEventsStatic()
+                act.mainViewModel.insertAll(removeArchived(events, archived))
                 context.runOnUiThread {
                     context.showSnackbar(context.getString(R.string.import_success))
                 }

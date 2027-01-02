@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground"
+    android:clipToPadding="false"
     android:fadingEdgeLength="@dimen/linear_vertical_margin"
     android:fillViewport="true"
     android:requiresFadingEdge="vertical"
@@ -443,10 +444,29 @@
             android:textColor="?attr/colorPrimary"
             android:tint="?attr/colorPrimary"
             app:icon="@drawable/ic_edit_24dp"
-            app:layout_constraintBottom_toTopOf="@id/detailsDeleteButton"
+            app:layout_constraintBottom_toTopOf="@id/detailsArchiveButton"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/detailsContactButton"
+            app:layout_constraintWidth_max="@dimen/details_button_max_width"
+            app:rippleColor="?attr/colorPrimary" />
+
+        <Button
+            android:id="@+id/detailsArchiveButton"
+            style="@style/Widget.Material3Expressive.Button.ElevatedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginHorizontal="@dimen/linear_vertical_margin"
+            android:paddingVertical="@dimen/in_row_button_padding"
+            android:text="@string/archive_event"
+            android:textColor="?attr/colorPrimary"
+            android:tint="?attr/colorPrimary"
+            app:icon="@drawable/ic_archive_24dp"
+            app:layout_constraintBottom_toTopOf="@id/detailsDeleteButton"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/detailsEditButton"
             app:layout_constraintWidth_max="@dimen/details_button_max_width"
             app:rippleColor="?attr/colorPrimary" />
 
@@ -465,7 +485,7 @@
             app:layout_constraintBottom_toTopOf="@id/detailsShareButton"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/detailsEditButton"
+            app:layout_constraintTop_toBottomOf="@id/detailsArchiveButton"
             app:layout_constraintWidth_max="@dimen/details_button_max_width"
             app:rippleColor="?attr/colorPrimary" />
 

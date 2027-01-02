@@ -176,6 +176,14 @@
     <string name="update_event">Update event</string>
     <string name="share_event">Share event</string>
     <string name="deleted">Deleted!</string>
+    <string name="archive_event">Archive event</string>
+    <string name="unarchive_event">Unarchive event</string>
+    <string name="archived">Archived!</string>
+    <string name="unarchived">Unarchived!</string>
+    <!-- Archived events -->
+    <string name="archived_events_title">Archived events</string>
+    <string name="archived_events_description">The events you archived, hidden everywhere else in the app</string>
+    <string name="no_archived_events">No archived events! Archive an event from its details to hide it without losing it!</string>
     <!-- Event details -->
     <string name="event_details">Details</string>
     <string name="birth_date">Birth date</string>
