@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?android:attr/colorBackground"
+    android:clipToPadding="false"
     android:fadingEdgeLength="@dimen/linear_vertical_margin"
     android:fillViewport="true"
     android:requiresFadingEdge="vertical"

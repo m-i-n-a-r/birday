@@ -253,8 +253,8 @@ class DetailsFragment : Fragment() {
             shimmer.showShimmer(true)
         }
 
-        // Add insets
-        fullView.addNavbarClearance()
+        // Add insets. Not on the motion layout, which drops its padding when the page has to scroll
+        binding.root.addNavbarClearance()
 
         // Bind the data on the views and set the transition name, to play it in reverse
         title.text = titleText
