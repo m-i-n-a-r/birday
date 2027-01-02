@@ -349,7 +349,8 @@ class DetailsFragment : Fragment() {
                         favorite = event.favorite,
                         notes = note,
                         image = event.image,
-                        calendar = event.calendar
+                        calendar = event.calendar,
+                        archived = event.archived
                     )
                     mainViewModel.update(tuple)
                     // Update locally (no livedata here)

@@ -16,6 +16,7 @@ data class EventResult (
     val image: ByteArray? = null,
     val calendar: String? = null,
     val nextDateOverride: LocalDate? = null,
+    val archived: Boolean = false,
 ): Serializable {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true

@@ -36,6 +36,9 @@ data class Event(
     val calendar: String? = null,
     // Computed from the calendar and stored, since SQL can't: see refreshCalendarDates()
     val nextDateOverride: LocalDate? = null,
+    // Hidden everywhere but in the archived events. Not the same as ignored, which is a null favorite
+    @Expose
+    val archived: Boolean = false,
 ) {
     override fun equals(other: Any?): Boolean {
         if (this === other) return true

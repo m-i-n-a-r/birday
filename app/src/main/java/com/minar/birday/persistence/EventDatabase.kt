@@ -11,7 +11,7 @@ import com.minar.birday.model.Event
 
 
 // Also the version written in a Birday backup, which is a copy of this database
-const val DATABASE_VERSION = 12
+const val DATABASE_VERSION = 13
 
 @Database(entities = [Event::class], version = DATABASE_VERSION, exportSchema = false)
 @TypeConverters(LocalDateTypeConverter::class)
@@ -52,6 +52,14 @@ abstract class EventDatabase : RoomDatabase() {
                 )
             }
         }
+        // Migration strategy to add the archived state from version 12 to 13
+        private val MIGRATION_12_13: Migration = object : Migration(12, 13) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "ALTER TABLE Event ADD COLUMN archived INTEGER NOT NULL DEFAULT 0"
+                )
+            }
+        }
         fun getBirdayDatabase(context: Context): EventDatabase {
             // Every entry point (app, widgets, worker, importers) goes through here, so this is the
             // only place guaranteed to run before any date is read back from the database
@@ -69,6 +77,7 @@ abstract class EventDatabase : RoomDatabase() {
                     .addMigrations(MIGRATION_9_10)
                     .addMigrations(MIGRATION_10_11)
                     .addMigrations(MIGRATION_11_12)
+                    .addMigrations(MIGRATION_12_13)
                     .build()
                 INSTANCE = instance
                 return instance
